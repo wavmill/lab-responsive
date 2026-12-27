@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>лаба4</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header" id="header">
+        <div class="container header-flex">
+            <div class="header-content">
+                <div class="logo animate__animated animate__fadeIn animate__slow">
+                    <img src="img/logo.png" alt="Apps">
+                </div>
+                <h1 id="mainTitle">Мы Вам поможем,<br>даже если Вы этого не<br>хотите!</h1>
+                <p>Наша компания сама создаст для Вас дизайн,<br>нарисует картинки и напишет код. Вам останется<br>только оплатить счет! 😃</p>
+                <a href="#" class="btn glow-pulse" id="orderBtn">Готов заказать...</a>
+            </div>
+            <div class="header-image">
+                <img src="img/header-img.png" alt="Телефон" class="phone-swing">
+            </div>
+        </div>
+    </header>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">
+                Что Вам необходимо?
+                <img src="img/f6.png" alt="Иконка" class="title-icon">
+            </h2>
+
+            <div class="features-flex">
+                <div class="feature-card animate__animated animate__fadeInUp animate__delay-1s">
+                    <img src="img/f3.png" alt="Иконка 1" class="feature-icon">
+                    <h3>Что-то важное!</h3>
+                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit</p>
+                </div>
+
+                <div class="feature-card animate__animated animate__fadeInUp animate__delay-2s">
+                    <img src="img/f4.png" alt="Иконка 2" class="feature-icon">
+                    <h3>А может быть это?</h3>
+                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit</p>
+                </div>
+
+                <div class="feature-card animate__animated animate__fadeInUp animate__delay-3s">
+                    <img src="img/f5.png" alt="Иконка 3" class="feature-icon">
+                    <h3>Возможно, и это тоже!!!</h3>
+                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Пункт 1: валидация на атрибутах HTML5 -->
+    <section class="form-section">
+        <div class="container">
+            <h2 class="section-title">Форма заказа обратного звонка</h2>
+
+            <form class="contact-form" id="callbackForm" novalidate>
+                <input type="text" name="name" placeholder="Ваше имя (не 'admin123')"
+                       required minlength="2" maxlength="40" pattern="[A-Za-zА-Яа-яЁё\s\-]+"
+                       title="Только буквы, пробелы и дефис, от 2 до 40 символов">
+                <input type="email" name="email" placeholder="E-mail (рабочий, не info@mail.ru)"
+                       required>
+                <input type="tel" name="phone" placeholder="Телефон (мы не спамим, честно!)"
+                       required pattern="\+?[0-9\s\-\(\)]{10,18}"
+                       title="Телефон: 10–18 цифр, допускаются +, пробелы, скобки, дефис">
+                <textarea name="message" placeholder="Расскажите о вашей IT-боли: Excel, бумажки, хаос?"
+                          required minlength="5" maxlength="500"></textarea>
+                <button type="submit" class="btn btn-form">Спасите мой бизнес!</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="form-section subscribe-section">
+        <div class="container">
+            <h2 class="section-title">Подписка на рассылку</h2>
+
+            <form class="contact-form" id="subscribeForm" novalidate>
+                <input type="text" id="subName" name="subName" placeholder="Ваше имя">
+                <input type="email" id="subEmail" name="subEmail" placeholder="E-mail для рассылки">
+                <input type="number" id="subAge" name="subAge" placeholder="Ваш возраст (18–99)">
+                <select id="subTopic" name="subTopic">
+                    <option value="">Выберите тему рассылки</option>
+                    <option value="web">Веб-разработка</option>
+                    <option value="design">Дизайн</option>
+                    <option value="seo">SEO и продвижение</option>
+                </select>
+                <button type="submit" class="btn btn-form">Подписаться</button>
+            </form>
+
+            <div id="subscribeResult" class="subscribe-result"></div>
+        </div>
+    </section>
+
+    <footer class="footer" id="siteFooter">
+        <div class="container">
+            <p>© Все на этом сайте защищено</p>
+            <p>БагФикс.ру - Чиним то, что другие сломали (и то, что сломали сами)</p>
+        </div>
+    </footer>
+
+    <script>
+    var callbackForm = document.getElementById('callbackForm');
+
+    callbackForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        if (!callbackForm.checkValidity()) {
+            callbackForm.reportValidity();
+            return;
+        }
+
+        alert('Форма обратного звонка заполнена корректно! Мы перезвоним.');
+        callbackForm.reset();
+    });
+
+    var subscribeForm = document.getElementById('subscribeForm');
+    var subscribeResult = document.getElementById('subscribeResult');
+
+    var rules = {
+        subName: {
+            validate: function (value) { return /^[A-Za-zА-Яа-яЁё\s\-]{2,40}$/.test(value.trim()); },
+            message: 'Имя: только буквы, пробелы и дефис, от 2 до 40 символов.'
+        },
+        subEmail: {
+            validate: function (value) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim()); },
+            message: 'E-mail: введите корректный адрес (например, user@mail.ru).'
+        },
+        subAge: {
+            validate: function (value) {
+                var n = Number(value);
+                return Number.isInteger(n) && n >= 18 && n <= 99;
+            },
+            message: 'Возраст: целое число от 18 до 99.'
+        },
+        subTopic: {
+            validate: function (value) { return value !== ''; },
+            message: 'Выберите тему рассылки.'
+        }
+    };
+
+    Object.keys(rules).forEach(function (fieldId) {
+        var field = document.getElementById(fieldId);
+        field.addEventListener('input', function () {
+            var ok = rules[fieldId].validate(field.value);
+            field.classList.toggle('field-valid', ok && field.value.trim() !== '');
+            field.classList.toggle('field-error', !ok && field.value.trim() !== '');
+        });
+    });
+
+    subscribeForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        var errors = [];
+        var data = {};
+
+        Object.keys(rules).forEach(function (fieldId) {
+            var field = document.getElementById(fieldId);
+            var value = field.value;
+            var ok = rules[fieldId].validate(value);
+
+            field.classList.toggle('field-valid', ok);
+            field.classList.toggle('field-error', !ok);
+
+            if (!ok) {
+                errors.push(rules[fieldId].message);
+            } else {
+                data[fieldId] = value.trim();
+            }
+        });
+
+        subscribeResult.classList.remove('error', 'show');
+
+        if (errors.length > 0) {
+            subscribeResult.classList.add('error', 'show');
+            subscribeResult.innerHTML = '<p><strong>Ошибки заполнения:</strong></p>' +
+                errors.map(function (e) { return '<p>• ' + e + '</p>'; }).join('');
+            return;
+        }
+
+        subscribeResult.classList.add('show');
+        subscribeResult.innerHTML =
+            '<p><strong>Спасибо за подписку!</strong></p>' +
+            '<p>Имя: ' + data.subName + '</p>' +
+            '<p>E-mail: ' + data.subEmail + '</p>' +
+            '<p>Возраст: ' + data.subAge + '</p>' +
+            '<p>Тема рассылки: ' + data.subTopic + '</p>';
+
+        alert(
+            'Данные подписки:\n' +
+            'Имя: ' + data.subName + '\n' +
+            'E-mail: ' + data.subEmail + '\n' +
+            'Возраст: ' + data.subAge + '\n' +
+            'Тема: ' + data.subTopic
+        );
+
+        subscribeForm.reset();
+        Object.keys(rules).forEach(function (fieldId) {
+            document.getElementById(fieldId).classList.remove('field-valid', 'field-error');
+        });
+    });
+
+    var mainTitle = document.getElementById('mainTitle');
+    mainTitle.addEventListener('click', function () {
+        if (mainTitle.style.color === 'rgb(250, 218, 62)') {
+            mainTitle.style.color = '';
+            mainTitle.style.fontSize = '';
+        } else {
+            mainTitle.style.color = '#fada3e';
+            mainTitle.style.fontSize = '52px';
+        }
+    });
+
+    var featureCards = document.querySelectorAll('.feature-card');
+
+    featureCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+            if (card.style.backgroundColor === 'rgb(187, 222, 251)') {
+                card.style.backgroundColor = '';
+            } else {
+                card.style.backgroundColor = '#bbdefb';
+            }
+        });
+    });
+    </script>
+</body>
+</html>
